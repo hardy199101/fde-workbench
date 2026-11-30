@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>企业 AI 落地案例与 FDE 成长路径</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --navy:#0C1322; --gold:#C9A96A; --gold-lt:#E4CE9B; --ember:#C67B4A;
+  --ink:#F2EDE3; --ink-2:#A9B2C4; --ink-3:#6E7A90;
+  --line:rgba(201,169,106,0.16); --card:rgba(255,255,255,0.028);
+}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(1100px 640px at 88% -10%, rgba(201,169,106,0.12), transparent 62%),
+    radial-gradient(900px 620px at -10% 30%, rgba(198,123,74,0.08), transparent 60%),
+    radial-gradient(720px 520px at 55% 118%, rgba(94,126,196,0.07), transparent 60%),
+    #0C1322;
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.serif{font-family:"Songti SC","Noto Serif SC",Georgia,"Times New Roman",serif;}
+a{color:inherit;text-decoration:none;}
+
+/* 顶部 */
+.topbar{
+  height:64px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 56px;border-bottom:1px solid rgba(255,255,255,0.06);
+  position:sticky;top:0;background:rgba(12,19,34,0.9);backdrop-filter:blur(14px);z-index:20;
+}
+.brand{display:flex;align-items:center;gap:11px;}
+.brand .mark{width:26px;height:26px;border:1px solid var(--gold);border-radius:5px;position:relative;transform:rotate(45deg);}
+.brand .mark::after{content:'';position:absolute;inset:5px;background:linear-gradient(135deg,var(--gold),var(--ember));border-radius:2px;opacity:.85;}
+.brand .txt{font-size:14.5px;letter-spacing:.14em;}
+.brand .txt b{font-weight:600;}
+.tabs{display:flex;gap:6px;}
+.tab{
+  position:relative;padding:9px 20px;font-size:14.5px;color:var(--ink-2);
+  border-radius:8px;letter-spacing:.02em;cursor:pointer;border:0;background:transparent;
+  font-family:inherit;transition:color .2s,background .2s;
+}
+.tab:hover{color:var(--ink);background:rgba(255,255,255,0.04);}
+.tab.on{color:var(--gold-lt);background:rgba(201,169,106,0.10);}
+.tab.on::after{
+  content:'';position:absolute;left:20px;right:20px;bottom:-13px;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  box-shadow:0 0 10px rgba(201,169,106,0.7);
+}
+.tab .idx{font-size:10.5px;color:var(--ink-3);margin-right:7px;letter-spacing:.1em;vertical-align:1px;}
+.tab.on .idx{color:rgba(201,169,106,0.75);}
+.stamp{font-size:12.5px;color:var(--ink-3);letter-spacing:.06em;display:flex;align-items:center;gap:8px;}
+.stamp .live{width:6px;height:6px;border-radius:50%;background:#5FD3A0;box-shadow:0 0 8px rgba(95,211,160,0.8);}
+
+/* 跑马灯 */
+.marquee{height:38px;border-bottom:1px solid rgba(255,255,255,0.05);overflow:hidden;display:flex;align-items:center;}
+.mq-track{display:flex;gap:44px;white-space:nowrap;font-size:12px;color:var(--ink-3);letter-spacing:.05em;padding-left:56px;animation:mq 46s linear infinite;}
+.marquee:hover .mq-track{animation-play-state:paused;}
+@keyframes mq{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.mq-track b{color:rgba(201,169,106,0.85);font-weight:500;}
+.mq-track .sep{color:rgba(255,255,255,0.12);}
+
+/* 面板 */
+.pane{display:none;}
+.pane.on{display:block;animation:fade .35s ease both;}
+@keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+/* Hero */
+.hero{padding:72px 56px 76px;position:relative;}
+.eyebrow{font-size:11.5px;letter-spacing:.3em;color:var(--gold);display:flex;align-items:center;gap:14px;margin-bottom:24px;}
+.eyebrow::after{content:'';width:110px;height:1px;background:linear-gradient(90deg,rgba(201,169,106,.6),transparent);}
+h1{font-size:52px;line-height:1.34;font-weight:400;letter-spacing:.01em;max-width:min(820px,calc(100% - 360px));}
+h1 em{font-style:normal;color:var(--gold-lt);}
+.hero-sub{margin-top:22px;font-size:16px;line-height:1.9;color:var(--ink-2);max-width:680px;}
+.hero-right{
+  position:absolute;right:56px;top:84px;width:296px;border:1px solid var(--line);
+  border-radius:14px;padding:22px;background:linear-gradient(160deg,rgba(201,169,106,0.07),rgba(255,255,255,0.015));
+}
+.hero-right .k{font-size:10.5px;letter-spacing:.24em;color:var(--gold);margin-bottom:14px;}
+.hero-right .num{font-size:48px;line-height:1.05;font-weight:400;}
+.hero-right .num small{font-size:16px;color:var(--ink-2);margin-left:8px;}
+.hero-right .cap{font-size:12.5px;line-height:1.85;color:var(--ink-3);margin-top:14px;border-top:1px solid rgba(255,255,255,0.07);padding-top:13px;}
+
+.sec-note{margin:-6px 0 26px;font-size:13px;line-height:1.95;color:var(--ink-3);max-width:860px;}
+.sec-note b{color:var(--ink-2);font-weight:400;}
+
+/* 分区 */
+.sec{padding:0 56px 56px;}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:24px;}
+.sec-head .left{display:flex;align-items:baseline;gap:16px;}
+.sec-num{font-size:12px;color:var(--gold);letter-spacing:.18em;}
+.sec-title{font-size:26px;font-weight:400;}
+.sec-en{font-size:12.5px;color:var(--ink-3);}
+.sec-more{font-size:12.5px;color:var(--ink-3);}
+
+/* 案例卡 */
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.case{
+  border:1px solid rgba(255,255,255,0.09);border-radius:16px;padding:26px 24px 20px;
+  background:var(--card);position:relative;display:flex;flex-direction:column;
+  transition:border-color .25s,background .25s;
+}
+.case:hover{border-color:rgba(201,169,106,0.35);background:rgba(255,255,255,0.04);}
+.case::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,169,106,0.5),transparent);}
+.case .tag{display:inline-block;font-size:11px;letter-spacing:.1em;color:var(--gold-lt);border:1px solid rgba(201,169,106,0.28);border-radius:999px;padding:3.5px 10px;margin-bottom:16px;align-self:flex-start;}
+.case h3{font-size:19px;line-height:1.5;font-weight:400;margin-bottom:12px;min-height:57px;}
+.case .big{font-size:31px;color:var(--gold-lt);line-height:1.2;white-space:nowrap;}
+.case .big small{font-size:12.5px;color:var(--ink-2);margin-left:7px;}
+.case .realq{font-size:13px;line-height:1.8;color:var(--ink-2);border-left:2px solid rgba(201,169,106,0.45);padding-left:11px;margin:12px 0 0;}
+.case .realq .who{display:block;font-size:11px;color:var(--ink-3);margin-top:7px;letter-spacing:.02em;}
+.case .cap{font-size:12.5px;color:var(--ink-3);line-height:1.7;margin-top:9px;min-height:42px;}
+.case .more{display:none;margin-top:16px;padding-top:14px;border-top:1px dashed rgba(255,255,255,0.1);}
+.case.open{grid-column:1 / -1;}
+.case.open .more{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;animation:fade .25s ease both;}
+.case.open .more .row p{font-size:13.5px;line-height:1.9;}
+.more .row{margin-bottom:12px;}
+.more .row:last-child{margin-bottom:0;}
+.more .row b{display:block;font-size:11px;letter-spacing:.14em;color:var(--gold);font-weight:500;margin-bottom:5px;}
+.more .row p{font-size:12.5px;line-height:1.85;color:var(--ink-2);}
+.case .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,0.07);font-size:11.5px;color:var(--ink-3);}
+.case .foot .src b{color:var(--ink-2);font-weight:400;}
+.case .foot a.go{color:var(--gold);cursor:pointer;letter-spacing:.04em;}
+.case .foot a.go:hover{color:var(--gold-lt);text-decoration:underline;}
+.toggle{
+  display:block;width:100%;margin-top:14px;padding:8px 0;font-size:11.5px;letter-spacing:.1em;
+  color:var(--ink-3);background:transparent;border:1px solid rgba(255,255,255,0.09);border-radius:8px;
+  cursor:pointer;font-family:inherit;transition:all .2s;
+}
+.toggle:hover{color:var(--gold-lt);border-color:rgba(201,169,106,0.4);}
+.case.open .toggle{color:var(--gold-lt);border-color:rgba(201,169,106,0.4);}
+
+/* 短案例 */
+.shorts{margin-top:22px;border:1px solid rgba(255,255,255,0.07);border-radius:14px;overflow:hidden;}
+.short{display:flex;align-items:center;gap:18px;padding:14px 22px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:13px;}
+.short:last-child{border-bottom:0;}
+.short .name{width:120px;color:var(--ink);flex-shrink:0;}
+.short .desc{color:var(--ink-3);flex:1;line-height:1.7;}
+
+/* 路径 */
+.path-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+.block{border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:26px;background:rgba(255,255,255,0.02);}
+.block h4{font-size:15px;font-weight:500;letter-spacing:.06em;color:var(--gold);margin-bottom:16px;}
+.block p{font-size:13.5px;line-height:1.9;color:var(--ink-2);margin-bottom:10px;}
+.block p:last-child{margin-bottom:0;}
+.block p b{color:var(--ink);font-weight:500;}
+.diff{display:flex;flex-direction:column;gap:0;}
+.diff .item{padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.05);}
+.diff .item:last-child{border-bottom:0;}
+.diff .who{font-size:13px;color:var(--gold-lt);margin-bottom:4px;}
+.diff .what{font-size:12.5px;line-height:1.75;color:var(--ink-3);}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.step{border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:22px;background:rgba(255,255,255,0.02);}
+.step .n{font-size:11px;letter-spacing:.2em;color:var(--gold);margin-bottom:12px;}
+.step h5{font-size:15.5px;font-weight:400;margin-bottom:9px;}
+.step p{font-size:12.5px;line-height:1.8;color:var(--ink-3);margin-bottom:10px;}
+.step .pass{font-size:12px;line-height:1.75;color:rgba(201,169,106,0.9);padding-top:10px;border-top:1px solid rgba(255,255,255,0.06);}
+.step .pass b{font-weight:500;}
+
+.levels{display:flex;flex-direction:column;gap:0;border:1px solid rgba(255,255,255,0.08);border-radius:16px;overflow:hidden;}
+.level{display:flex;align-items:flex-start;gap:20px;padding:18px 24px;border-bottom:1px solid rgba(255,255,255,0.05);}
+.level:last-child{border-bottom:0;}
+.level .lv{width:44px;font-size:13px;letter-spacing:.1em;color:var(--gold);flex-shrink:0;padding-top:2px;}
+.level .nm{width:110px;font-size:14px;flex-shrink:0;}
+.level .ds{font-size:12.5px;line-height:1.8;color:var(--ink-3);flex:1;}
+.flag{display:inline-block;font-size:10.5px;color:var(--ember);border:1px solid rgba(198,123,74,0.45);border-radius:4px;padding:1px 6px;margin-left:8px;vertical-align:1px;letter-spacing:.06em;}
+
+/* 情报 */
+.feeds{display:flex;flex-direction:column;gap:14px;}
+.feed{border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:22px 24px;background:rgba(255,255,255,0.02);transition:border-color .25s;}
+.feed:hover{border-color:rgba(201,169,106,0.3);}
+.feed .head{display:flex;align-items:baseline;gap:12px;margin-bottom:10px;}
+.feed .i{font-size:11px;color:var(--gold);letter-spacing:.14em;}
+.feed h4{font-size:17.5px;font-weight:400;flex:1;line-height:1.5;}
+.feed .who{font-size:12px;color:var(--ink-3);}
+.feed .body{font-size:14px;line-height:1.95;color:var(--ink-2);margin-bottom:14px;max-width:800px;}
+.feed .take{font-size:12.5px;line-height:1.8;color:var(--gold-lt);background:rgba(201,169,106,0.06);border-left:2px solid rgba(201,169,106,0.45);padding:10px 14px;margin-bottom:12px;}
+.feed .foot{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-3);}
+.feed .foot a{color:var(--gold);}
+.feed .foot a:hover{text-decoration:underline;}
+
+.note{font-size:12px;line-height:1.9;color:var(--ink-3);padding:16px 20px;border:1px dashed rgba(255,255,255,0.1);border-radius:10px;margin-top:22px;}
+.note b{color:var(--ink-2);font-weight:400;}
+/* 课程三层 */
+.layer{border:1px solid rgba(255,255,255,0.08);border-radius:16px;overflow:hidden;background:rgba(255,255,255,0.02);margin-bottom:16px;}
+.layer-head{display:flex;align-items:baseline;gap:16px;padding:16px 22px;border-bottom:1px solid rgba(255,255,255,0.06);background:rgba(201,169,106,0.05);}
+.layer-head .ln{font-size:11px;letter-spacing:.2em;color:var(--gold);flex-shrink:0;}
+.layer-head .lname{font-size:15.5px;color:var(--ink);letter-spacing:.02em;}
+.layer-head .lmeta{font-size:12px;color:var(--ink-3);letter-spacing:.04em;}
+.layer-head .ldesc{margin-left:auto;font-size:12.5px;color:var(--ink-3);}
+.layer .courses{border:0;border-radius:0;background:none;}
+/* 30 天节奏 */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:4px;}
+.tl .p{border-left:2px solid rgba(201,169,106,0.45);padding-left:15px;}
+.tl .p .ph{font-size:10.5px;letter-spacing:.18em;color:var(--gold);margin-bottom:8px;}
+.tl .p .pt{font-size:14px;margin-bottom:7px;color:var(--ink);}
+.tl .p .pd{font-size:12px;line-height:1.8;color:var(--ink-3);}
+.sec-lead{margin:-4px 0 24px;padding:16px 20px;border-left:2px solid rgba(201,169,106,0.5);background:rgba(201,169,106,0.04);border-radius:0 10px 10px 0;font-size:14px;line-height:1.95;color:var(--ink-2);max-width:900px;}
+.sec-lead em{font-style:normal;color:var(--ink);}
+
+
+.risks{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+
+/* 课程列表 */
+.courses{display:grid;grid-template-columns:repeat(2,1fr);border:1px solid rgba(255,255,255,0.08);border-radius:16px;overflow:hidden;background:rgba(255,255,255,0.02);}
+.course{display:flex;gap:16px;padding:18px 22px;border-bottom:1px solid rgba(255,255,255,0.05);}
+.course:nth-child(odd){border-right:1px solid rgba(255,255,255,0.05);}
+.course .cn{font-size:11px;color:var(--gold);width:24px;flex-shrink:0;padding-top:3px;letter-spacing:.06em;}
+.course .cbody{flex:1;}
+.course .t{font-size:14.5px;margin-bottom:3px;line-height:1.5;}
+.course .en{font-size:10.5px;color:var(--ink-3);letter-spacing:.02em;margin-bottom:7px;}
+.course .d{font-size:12.5px;line-height:1.75;color:var(--ink-2);}
+.course .min{font-size:11px;color:rgba(201,169,106,0.85);margin-top:7px;letter-spacing:.04em;}
+.risk{border:1px solid rgba(198,123,74,0.18);border-radius:12px;padding:18px 20px;background:rgba(198,123,74,0.04);}
+.risk .n{font-size:11px;color:var(--ember);letter-spacing:.14em;margin-bottom:8px;}
+.risk p{font-size:12.5px;line-height:1.85;color:var(--ink-2);}
+
+.footnote{margin:0 56px;padding:26px 0 56px;border-top:1px solid rgba(255,255,255,0.07);display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3);letter-spacing:.04em;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="mark"></div>
+    <div class="txt"><b>AI 落地</b> · FDE 工作台</div>
+  </div>
+  <div class="tabs">
+    <button class="tab on" data-pane="cases"><span class="idx">01</span>企业 AI 落地案例</button>
+    <button class="tab" data-pane="path"><span class="idx">02</span>FDE 成长路径</button>
+    <button class="tab" data-pane="insight"><span class="idx">03</span>AI 前沿认知</button>
+  </div>
+  <div class="stamp"><span class="live"></span>2026.11.27</div>
+</div>
+
+<div class="marquee">
+  <div class="mq-track">
+    <b>Palantir</b><span class="sep">/</span><b>Anthropic</b> 官方 FDE 课程<span class="sep">/</span><b>Pragmatic Engineer</b><span class="sep">/</span><b>OpenAI</b><span class="sep">/</span><b>a16z</b><span class="sep">/</span><b>麦肯锡</b> State of AI<span class="sep">/</span><b>MIT NANDA</b><span class="sep">/</span><b>Latent Space</b><span class="sep">/</span><b>follow-builders</b> 21 位作者<span class="sep">/</span><b>Palantir</b><span class="sep">/</span><b>Anthropic</b> 官方 FDE 课程<span class="sep">/</span><b>Pragmatic Engineer</b><span class="sep">/</span><b>OpenAI</b><span class="sep">/</span><b>a16z</b><span class="sep">/</span><b>麦肯锡</b> State of AI<span class="sep">/</span><b>MIT NANDA</b><span class="sep">/</span><b>Latent Space</b><span class="sep">/</span><b>follow-builders</b> 21 位作者
+  </div>
+</div>
+
+<!-- ══════════ 01 案例 ══════════ -->
+<section class="pane on" id="cases">
+  <div class="hero">
+    <div class="eyebrow">26 个信源 · 每周更新</div>
+    <h1 class="serif">企业 AI 落地案例<br/>与 <em>FDE 成长路径</em></h1>
+    <div class="hero-sub">优质海外信源，各类企业的落地案例及 FDE 成长路线。</div>
+    <div class="hero-right">
+      <div class="k">先看这句</div>
+      <div class="num" style="font-size:17px;line-height:1.85;color:var(--ink);">企业的基本单元不是知识工作者，是工作流。</div>
+      <div class="cap">单独把一个分析师提效，可能根本不产生回报。只有整条工作流的效率被可衡量地提上去，企业才拿到 ROI。<br/><br/>— Palantir 首席技术官</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <div class="left">
+        <span class="sec-num">01</span>
+        <span class="sec-title serif">六个真实案例</span>
+        <span class="sec-en">数字均为原厂公开披露</span>
+      </div>
+      <div class="sec-more"><a href="https://www.palantir.com/impact/" target="_blank" style="color:var(--gold)">案例库首页 →</a></div>
+    </div>
+
+    <div class="sec-note">下面这六个案例都出自 <b>Palantir</b> 官网。Palantir 是一家 2003 年成立的美国数据与 AI 平台公司，客户主要是政府机构和大型企业，名字常和政府数据分析项目绑在一起。前向部署工程师（FDE）这个岗位，就是它最早做起来的。</div>
+
+    <div class="cases">
+      <article class="case">
+        <div class="tag">餐饮 · 供应链</div>
+        <h3>Wendy's 供应链合作社，6500 家门店订单与库存实时打通</h3>
+        <div class="big">5 分钟<small>出结论</small></div>
+        <div class="realq">「我们把一个原本要拖上几周的问题，现在五分钟就解决了。」<span class="who">Pete Suerken，Wendy's QSCC 总裁兼首席执行官</span></div>
+        <div class="more">
+          <div class="row"><b>原文四条</b><p>① 实时追踪 6500 家餐厅的订单和库存。② 自动调配资源，把缺货冲击降到最小、保持库存平衡。③ 在配送中心层面给生产和配送需求建模。④ 通过 Palantir AIP 把库存管理与资源分配的决策流程自动化。</p></div>
+          <div class="row"><b>我的判断</b><p>省下来的不是算力，是「等人回消息」的时间。流程里所有需要人来回确认的环节，都是可以删的候选。</p></div>
+          <div class="row"><b>边界</b><p>门店数据本身要能实时上传，否则这套跑不起来。</p></div>
+        </div>
+        <div class="foot"><span class="src"><b>Palantir</b> Impact · 厂商自述</span><span><a class="go" href="https://doc.weixin.qq.com/doc/w3_AJ8AkXjRAG8CN6eAUJC1XToOvVF1h_a?scode=AHwAKgetAAY2TEcFxAAJ8AkXjRAG8" target="_blank" style="color:var(--gold-lt)">中文译文 →</a> &nbsp;·&nbsp; <a class="go" href="https://www.palantir.com/impact/" target="_blank">英文原文 →</a></span></div>
+        <button class="toggle">展开做法 ↓</button>
+      </article>
+
+      <article class="case">
+        <div class="tag">金融 · 开户</div>
+        <h3>花旗财富，开户流程从 9 天压到几秒</h3>
+        <div class="big">9 天 → 几秒</div>
+        <div class="realq">「这个流程过去要 9 天，现在只要几秒。」<span class="who">Joe Bonanno，花旗财富全球数据分析与创新主管</span></div>
+        <div class="more">
+          <div class="row"><b>原文四条</b><p>① 与 Palantir 共建「全球联邦客户主数据」，把开户这类流程端到端打通。② 开户时间从 9 天降到几秒。③ 完成开户需要的人从 50 人降到 1 人。④ 开户、KYC 审查、新证券上市这几件事的上市时间至少缩短 90%。</p></div>
+          <div class="row"><b>我的判断</b><p>50 人降到 1 人，说明被删掉的是「传递」这个动作，不是把 50 个人都教会用 AI。谈这类项目，先数一遍流程里有几次交棒。</p></div>
+          <div class="row"><b>边界</b><p>金融的合规审查不能省，能省的是材料在部门之间搬来搬去的时间。</p></div>
+        </div>
+        <div class="foot"><span class="src"><b>Palantir</b> Impact · 厂商自述</span><span><a class="go" href="https://doc.weixin.qq.com/doc/w3_AJ8AkXjRAG8CN6eAUJC1XToOvVF1h_a?scode=AHwAKgetAAY2TEcFxAAJ8AkXjRAG8" target="_blank" style="color:var(--gold-lt)">中文译文 →</a> &nbsp;·&nbsp; <a class="go" href="https://www.palantir.com/impact/" target="_blank">英文原文 →</a></span></div>
+        <button class="toggle">展开做法 ↓</button>
+      </article>
+
+      <article class="case">
+        <div class="tag">快消 · 分销</div>
+        <h3>喜力美国，三个月做完过去三年的部署量</h3>
+        <div class="big">3 个月<small>≈ 过去 3 年</small></div>
+        <div class="realq">「老虎小队用三个月，建成了我们过去花三年才建成的东西。」<span class="who">Laurens van de Rotte，喜力美国首席运营官</span></div>
+        <div class="more">
+          <div class="row"><b>原文五条</b><p>① 测试阶段两天解决 25 个分销商告警，价值 30 万美元。② 避免缺货，释放 490 万美元价值。③ 把酒厂、仓库、客户数据与实时船舶监控接起来，提前发现供应链中断。④ 用进阶算法预测需求、调整运营，改善库存平衡。⑤ AI 识别可能缺货，自动调整配送计划。</p></div>
+          <div class="row"><b>我的判断</b><p>速度来自「人在现场」四个字，不是工具本身。同样的工具交给远程团队，做不到这个节奏。</p></div>
+          <div class="row"><b>边界</b><p>前提是客户愿意开数据、开流程，并且给一个能拍板的人。</p></div>
+        </div>
+        <div class="foot"><span class="src"><b>Palantir</b> Impact · 当事人表述</span><span><a class="go" href="https://doc.weixin.qq.com/doc/w3_AJ8AkXjRAG8CN6eAUJC1XToOvVF1h_a?scode=AHwAKgetAAY2TEcFxAAJ8AkXjRAG8" target="_blank" style="color:var(--gold-lt)">中文译文 →</a> &nbsp;·&nbsp; <a class="go" href="https://www.palantir.com/impact/" target="_blank">英文原文 →</a></span></div>
+        <button class="toggle">展开做法 ↓</button>
+      </article>
+
+      <article class="case">
+        <div class="tag">制造 · 知识沉淀</div>
+        <h3>松下能源北美，新技师学习曲线从半年压到几周</h3>
+        <div class="big">3–6 个月 → 几周</div>
+        <div class="realq">「Ask Atom 把 3 到 6 个月的学习曲线，缩短到了几周。」<span class="who">Tara Meisinger，松下能源北美高级维护经理</span></div>
+        <div class="more">
+          <div class="row"><b>原文三条</b><p>① 把历史维修数据、设备传感器数据、非结构化文档整合到一起。② Ask Atom 自动解析几百万条历史维修工单，为技师生成建议摘要。③ 把解决问题的步骤写回系统，让平台持续演进、越来越稳。</p></div>
+          <div class="row"><b>我的判断</b><p>成败在「写回去」这一环。只让模型读、不让它吃新经验，三个月后就跟现场脱节了。这类项目要在一开始就设计回流路径。</p></div>
+          <div class="row"><b>边界</b><p>老师傅的经验得有人愿意整理成文字，这一步 AI 替不了。</p></div>
+        </div>
+        <div class="foot"><span class="src"><b>Palantir</b> Impact · 厂商自述</span><span><a class="go" href="https://doc.weixin.qq.com/doc/w3_AJ8AkXjRAG8CN6eAUJC1XToOvVF1h_a?scode=AHwAKgetAAY2TEcFxAAJ8AkXjRAG8" target="_blank" style="color:var(--gold-lt)">中文译文 →</a> &nbsp;·&nbsp; <a class="go" href="https://www.palantir.com/impact/" target="_blank">英文原文 →</a></span></div>
+        <button class="toggle">展开做法 ↓</button>
+      </article>
+
+      <article class="case">
+        <div class="tag">保险 · 核保理赔</div>
+        <h3>日本损保，三年利润改善 6000 万美元</h3>
+        <div class="big">6000 万<small>美元 / 三年</small></div>
+        <div class="realq">「过去三年利润改善 6000 万美元，未来三年预计再加 1 亿。」<span class="who">村上晶子，日本损保首席技术官</span></div>
+        <div class="more">
+          <div class="row"><b>原文只给了引语</b><p>官网这一条只有 CTO 的这句原话，没有披露具体做法和技术栈。数字由本人在公开场合给出，不是第三方估算。</p></div>
+          <div class="row"><b>我的判断</b><p>保险这类判断密集行业，收益落在利润表上，不落在工时表上。跟客户谈 ROI 要用他财报里的科目说话。</p></div>
+          <div class="row"><b>边界</b><p>要能算清「哪条业务线的哪笔成本降了」，否则这个数字没法在内部复盘。</p></div>
+        </div>
+        <div class="foot"><span class="src"><b>该公司 CTO</b> 公开发言</span><span><a class="go" href="https://doc.weixin.qq.com/doc/w3_AJ8AkXjRAG8CN6eAUJC1XToOvVF1h_a?scode=AHwAKgetAAY2TEcFxAAJ8AkXjRAG8" target="_blank" style="color:var(--gold-lt)">中文译文 →</a> &nbsp;·&nbsp; <a class="go" href="https://www.palantir.com/impact/" target="_blank">英文原文 →</a></span></div>
+        <button class="toggle">展开做法 ↓</button>
+      </article>
+
+      <article class="case">
+        <div class="tag">食品 · 产能调度</div>
+        <h3>通用磨坊，每天省约 4 万美元</h3>
+        <div class="big">4 万<small>美元 / 天</small></div>
+        <div class="realq">「每天省约 4 万美元，一年约 1400 万，而且只部署到部分网络。」<span class="who">Dave Jackett，通用磨坊供应链数字化转型高级总监</span></div>
+        <div class="more">
+          <div class="row"><b>原文只给了引语</b><p>官网这一条只有这位总监的这句话，没有说明具体改的是哪条供应链环节。唯一确定的信息是「只部署到部分网络」。</p></div>
+          <div class="row"><b>我的判断</b><p>「只铺了一部分」是这条最值钱的地方。它意味着同样的做法往下铺还有空间，这是最容易说服老板追加预算的一句话。</p></div>
+          <div class="row"><b>边界</b><p>得先有一个能算清「省在哪」的口径，否则扩铺时说不清收益来源。</p></div>
+        </div>
+        <div class="foot"><span class="src"><b>Palantir</b> Impact · 厂商自述</span><span><a class="go" href="https://doc.weixin.qq.com/doc/w3_AJ8AkXjRAG8CN6eAUJC1XToOvVF1h_a?scode=AHwAKgetAAY2TEcFxAAJ8AkXjRAG8" target="_blank" style="color:var(--gold-lt)">中文译文 →</a> &nbsp;·&nbsp; <a class="go" href="https://www.palantir.com/impact/" target="_blank">英文原文 →</a></span></div>
+        <button class="toggle">展开做法 ↓</button>
+      </article>
+    </div>
+
+    <div class="shorts">
+      <div class="short"><span class="name">AARP</span><span class="desc">45 天出第一个原型</span></div>
+      <div class="short"><span class="name">Lowe's</span><span class="desc">不到 4 个月从概念验证走到生产</span></div>
+      <div class="short"><span class="name">CAZ 投资</span><span class="desc">线索处理量涨 100 倍，处理时间降 90%</span></div>
+      <div class="short"><span class="name">美联航</span><span class="desc">用 Chime 避免了 300 次延误和 20 次取消</span></div>
+      <div class="short"><span class="name">富士通</span><span class="desc">3 个月做到年化降本 900 万美元</span></div>
+      <div class="short"><span class="name">Jacobs</span><span class="desc">水处理厂做到全厂节电 20%</span></div>
+    </div>
+  </div>
+
+  <div class="footnote">
+    <span>数字来自 Palantir 2026 年三季度财报与 Impact 案例页</span>
+    <span>厂商自述内容已标注</span>
+  </div>
+</section>
+
+<!-- ══════════ 02 路径 ══════════ -->
+<section class="pane" id="path">
+  <div class="hero">
+    <div class="eyebrow">官方课程骨架 · Anthropic Delivery Methodology</div>
+    <h1 class="serif">FDE 这个活儿怎么干，<br/><em>交付方法及成长路线</em></h1>
+    <div class="hero-sub">在客户团队和核心产品团队之间来回切换的软件工程师。</div>
+    <div class="hero-right">
+      <div class="k">Palantir 的原话</div>
+      <div class="num" style="font-size:17px;line-height:1.85;">职责像一家创业公司的 CTO。小团队、端到端、对高风险项目负责。</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <div class="left"><span class="sec-num">01</span><span class="sec-title serif">跟四个近亲的区别</span><span class="sec-en">对外解释全靠这一屏</span></div>
+    </div>
+    <div class="path-grid">
+      <div class="block diff">
+        <div class="item"><div class="who">解决方案架构师</div><div class="what">用脱敏数据做概念验证，然后把方案交回客户自己落地。</div></div>
+        <div class="item"><div class="who">FDE</div><div class="what">直接在客户的生产环境、用客户的工具链写代码。</div></div>
+        <div class="item"><div class="who">咨询顾问</div><div class="what">给的是一次性建议。FDE 是长期陪跑，跟着项目上线。</div></div>
+        <div class="item"><div class="who">普通软件工程师</div><div class="what">一个能力服务很多客户。FDE 是一个客户解决很多能力。</div></div>
+      </div>
+      <div class="block">
+        <h4>为什么现在火</h4>
+        <p><b>一，卖的东西变了。</b>AI 从卖工具变成卖结果。工具能自助，结果必须有人驻场。</p>
+        <p><b>二，缺口不在模型。</b>企业买了工具用不起来，卡在流程改造上，不是能力上。</p>
+        <p><b>三，它是最好的销售方式。</b>先做出效果，客户自己追加。Palantir 最近一季财报里，美国商业收入同比增 148%，老客户净留存 165%，就是这套打法最硬的证据。</p>
+        <p style="font-size:12px;color:var(--ink-3);margin-top:14px;">2026 年的新判断：AI 公司的 FDE 和 Agent Engineer 基本是同一个岗。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <div class="left"><span class="sec-num">02</span><span class="sec-title serif">方法论六步</span><span class="sec-en">每步都带过关标准</span></div>
+      <div class="sec-more"><a href="https://anthropic-partners.skilljar.com/path/claude-fde" target="_blank" style="color:var(--gold)">Anthropic 官方课程 →</a></div>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">STEP 01</div><h5>选场景</h5><p>找一条高频、有痛感、边界清楚的流程。</p><div class="pass"><b>过关：</b>能一句话说清改哪条流程、改完谁受益。</div></div>
+      <div class="step"><div class="n">STEP 02</div><h5>定基线</h5><p>把改造前的数字采准。别只算模型调用费，人的时间和返工也要算进去。</p><div class="pass"><b>过关：</b>客户认可这组数字。</div></div>
+      <div class="step"><div class="n">STEP 03</div><h5>做原型</h5><p>真实数据、真实用户、端到端跑通，不做假演示。</p><div class="pass"><b>过关：</b>真实用户愿意用它干真活。</div></div>
+      <div class="step"><div class="n">STEP 04</div><h5>验证</h5><p>评测集、回归测试、可靠性底数。能改不等于敢上线。</p><div class="pass"><b>过关：</b>出错时能被发现。</div></div>
+      <div class="step"><div class="n">STEP 05</div><h5>上线</h5><p>接系统、过安全合规、教会人用。</p><div class="pass"><b>过关：</b>看使用率，不看「已上线」。</div></div>
+      <div class="step"><div class="n">STEP 06</div><h5>沉淀</h5><p>抽成模板、模块、清单，下一个客户直接复用。</p><div class="pass"><b>过关：</b>别人拿着这套能独立跑一遍。</div></div>
+    </div>
+    <div class="note">内核来自 Anthropic 官方 Delivery Methodology，课程 40 分钟，讲四件事：筛用例、设计试点、采基线、管推广和风险。</div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <div class="left"><span class="sec-num">03</span><span class="sec-title serif">成长五级</span><span class="sec-en">待定 · 需要你拍</span></div>
+    </div>
+    <div class="levels">
+      <div class="level"><span class="lv">L1</span><span class="nm">影子</span><span class="ds">能跟着做，独立完成数据接入和原型搭建，还不能单独面对客户。</span></div>
+      <div class="level"><span class="lv">L2</span><span class="nm">独立交付</span><span class="ds">能独立扛一个场景从诊断到上线，能对客户讲清方案。</span></div>
+      <div class="level"><span class="lv">L3</span><span class="nm">场景负责人</span><span class="ds">能自己定义问题、选场景、控节奏，对结果数字负责，能带一两个人。</span></div>
+      <div class="level"><span class="lv">L4</span><span class="nm">行业 FDE</span><span class="ds">能把一类问题抽象成可复用打法，跨客户复制。</span></div>
+      <div class="level"><span class="lv">L5</span><span class="nm">团队负责人</span><span class="ds">定标准、定打法、培养人。</span></div>
+    </div>
+    <div class="note"><b>这一套是全篇唯一由我起草、没有现成出处的内容，得你拍。</b></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <div class="left"><span class="sec-num">04</span><span class="sec-title serif">课程地图 · 11 门课</span><span class="sec-en">Anthropic 官方，全程约 9.5 小时，免费</span></div>
+      <div class="sec-more"><a href="https://doc.weixin.qq.com/doc/w3_AJ8AkXjRAG8CNDK6WzAl9SaOTIqYS_a?scode=AHwAKgetAAYbt8TwgUAJ8AkXjRAG8" target="_blank" style="color:var(--gold-lt)">中文译文 →</a> &nbsp;·&nbsp; <a href="https://anthropic-partners.skilljar.com/path/claude-fde" target="_blank" style="color:var(--gold)">官方课程页 →</a></div>
+    </div>
+<div class="layer">
+    <div class="layer-head"><span class="ln">第一层</span><span class="lname">核心基础</span><span class="lmeta">4 门 · 约 175 分钟</span><span class="ldesc">定边界与前置决策</span></div>
+    <div class="courses">
+      <div class="course"><span class="cn">01</span><div class="cbody"><div class="t">AI 能做什么，不能做什么</div><div class="en">AI Capabilities and Limitations</div><div class="d">试点第一天就要向客户讲清 AI 的边界，别把模型说得太神。</div><div class="min">约 60 分钟</div></div></div>
+      <div class="course"><span class="cn">02</span><div class="cbody"><div class="t">给搭建者的 AI 素养</div><div class="en">AI Fluency for Builders</div><div class="d">4D 框架：委托、描述、辨识、尽责，落到具体搭建场景里怎么用。</div><div class="min">约 45 分钟</div></div></div>
+      <div class="course"><span class="cn">03</span><div class="cbody"><div class="t">Claude 平台与模型基础</div><div class="en">Claude Platform and Model Foundations</div><div class="d">写提示词之前的四个决定：从哪个入口进、用哪些能力、选哪个模型、带什么上下文。</div><div class="min">约 60 分钟</div></div></div>
+      <div class="course"><span class="cn">04</span><div class="cbody"><div class="t">怎么选对模型</div><div class="en">Choosing the right Claude model</div><div class="d">哪类任务配哪个模型，各自怎么消耗调用额度。</div><div class="min">约 10 分钟</div></div></div>
+    </div>
+  </div>
+
+  <div class="layer">
+    <div class="layer-head"><span class="ln">第二层</span><span class="lname">工程构建</span><span class="lmeta">5 门 · 约 300 分钟</span><span class="ldesc">原型、接系统、可复用</span></div>
+    <div class="courses">
+      <div class="course"><span class="cn">05</span><div class="cbody"><div class="t">Claude 平台入门</div><div class="en">Claude Platform 101</div><div class="d">从第一次调接口，到 agent 循环、工具调用、扩展思考、skills、MCP、上下文管理、托管 agent。</div><div class="min">约 90 分钟</div></div></div>
+      <div class="course"><span class="cn">06</span><div class="cbody"><div class="t">Claude Code 入门</div><div class="en">Claude Code 101</div><div class="d">在客户自己的代码仓库里做原型，用的就是它。</div><div class="min">约 60 分钟</div></div></div>
+      <div class="course"><span class="cn">07</span><div class="cbody"><div class="t">Claude Code 实操</div><div class="en">Claude Code in action</div><div class="d">在客户仓库里跑长时间无人值守的会话，用权限模式、钩子、验证这三样把它管住。</div><div class="min">约 60 分钟</div></div></div>
+      <div class="course"><span class="cn">08</span><div class="cbody"><div class="t">MCP 入门</div><div class="en">Introduction to Model Context Protocol</div><div class="d">把 Claude 接到客户已有的系统上。这是整个交付里最脏最累、也最决定成败的一环。</div><div class="min">约 60 分钟</div></div></div>
+      <div class="course"><span class="cn">09</span><div class="cbody"><div class="t">Agent Skills 入门</div><div class="en">Introduction to agent skills</div><div class="d">把跑通的东西打包，让客户团队以后能自己复用，不用每次都找你。</div><div class="min">约 30 分钟</div></div></div>
+    </div>
+  </div>
+
+  <div class="layer">
+    <div class="layer-head"><span class="ln">第三层</span><span class="lname">试点交付与推广 ★</span><span class="lmeta">2 门 · 约 100 分钟 + 实战</span><span class="ldesc">区分普通开发和 FDE 的关键</span></div>
+    <div class="courses">
+      <div class="course"><span class="cn">10</span><div class="cbody"><div class="t">交付方法论</div><div class="en">Delivery Methodology</div><div class="d">筛用例、设计试点、采基线、30 天推进、防风险。整套路径里唯一讲「怎么算成功」的 40 分钟。</div><div class="min">约 40 分钟</div></div></div>
+      <div class="course"><span class="cn">11</span><div class="cbody"><div class="t">推动企业真正用起来</div><div class="en">Driving enterprise adoption of Claude</div><div class="d">客户怎么从「激活」走到「规模化」：成功团队、赋能、上线、找下一个场景。</div><div class="min">约 60 分钟</div></div></div>
+    </div>
+  </div>
+
+    <div class="note">
+      官方原话：全程约 9.5 小时，可以按顺序学，也可以一门一门来。这套课和 Claude 开发者路径重了 9 门，如果那条路已经走完，这边只剩 2 门，约 100 分钟。<br/>
+      <b>课程名和时长来自官方页面，中文说明为依据官方描述整理，不是逐字翻译。</b>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <div class="left"><span class="sec-num">05</span><span class="sec-title serif">交付方法论：一个场景值不值得做</span><span class="sec-en">第 10 课，整套路径里唯一讲「怎么算成功」的 40 分钟</span></div>
+      <div class="sec-more"><a href="https://doc.weixin.qq.com/doc/w3_AJ8AkXjRAG8CNDK6WzAl9SaOTIqYS_a?scode=AHwAKgetAAYbt8TwgUAJ8AkXjRAG8" target="_blank" style="color:var(--gold-lt)">中文译文 →</a></div>
+    </div>
+
+    <div class="sec-lead">官方课程导语原话：<em>「技术部署反而是容易的那部分。真正决定一次试点是拿得出手向高管汇报、还是悄无声息失败的，是叠在技术之上的交付方法论。」</em></div>
+
+    <div class="path-grid">
+      <div class="block">
+        <h4>第一把尺子：边际提速，还是结构性收益</h4>
+        <p><b>边际提速：</b>同样的活跑得快一点。提效是真的，但在 30 天窗口里锁不住 ROI 的立项理由。结果是客户都说「挺好用」，管理层却看不出非买不可的理由。</p>
+        <p><b>结构性收益：</b>工作单元本身被重构。第 30 天之前就能拿硬数据衡量，复盘会上站得住脚。官方举的例子：原本 4 个人干 6 周的任务，压成 2 个人干 2 周。</p>
+        <p style="margin-top:12px;color:var(--gold-lt);">只有后者适合拿来做 30 天试点。客户给的需求清单通常很长，能进试点的往往只有一两条。</p>
+      </div>
+      <div class="block">
+        <h4>第二把尺子：四个立项硬标准</h4>
+        <p><b>任务体量：</b>这件事占掉多少人、多少时间，够不够撑起一次独立试点。</p>
+        <p><b>任务复杂度：</b>不是越难越好。要有推理空间，又不能复杂到 30 天摸不清边界。</p>
+        <p><b>可衡量性：</b>开工前能不能说清用哪几个数字判定成败。说不清，就等于不能做。</p>
+        <p><b>团队就绪度：</b>客户那边有没有人愿意配合、能不能给数据、有没有决策权。</p>
+        <p style="margin-top:12px;color:var(--gold-lt);">四条全过才立项。缺一条，宁可等下一轮。</p>
+      </div>
+    </div>
+
+    <div class="block" style="margin-top:18px;">
+      <h4>30 天标准节奏</h4>
+      <div class="tl">
+        <div class="p"><div class="ph">PHASE 0 · 启动前</div><div class="pt">定场景，录基线</div><div class="pd">用四个标准锁死场景，和客户对齐验收口径，把开工前的原效率数据采下来。这一步不做，后面全是感觉。</div></div>
+        <div class="p"><div class="ph">WEEK 1–2</div><div class="pt">分段放权</div><div class="pd">设计从「人盯着跑」到「委托给智能体」的过渡。固定同步会与答疑时段，防止试点虎头蛇尾。</div></div>
+        <div class="p"><div class="ph">DAY 30</div><div class="pt">复盘日，算账</div><div class="pd">拿开工前的基线做一张 ROI 计分卡，向高管展示真实工作流，而不是放一段演示视频。</div></div>
+        <div class="p"><div class="ph">HANDOFF</div><div class="pt">撤场，资产留下</div><div class="pd">把结构化文档、配置、内部说明移交给客户的种子用户，由他们接棒维护。人走了系统就停，等于没做。</div></div>
+      </div>
+    </div>
+
+    <div class="path-grid" style="margin-top:18px;">
+      <div class="block">
+        <h4>学完能拿出四件东西</h4>
+        <p>官方对学习效果的说法很实在：面对任意一个客户需求，你能独立写出一份可落地的试点方案，把下面四件事全部落到实处。</p>
+        <p><b>一、对比基线：</b>开工前用来对照衡量的原始效率数据。</p>
+        <p><b>二、共识验收指标：</b>写代码之前就和客户谈妥的成败判定口径。</p>
+        <p><b>三、首期落地切口：</b>从整个需求里拆出最先上线的最小核心。</p>
+        <p><b>四、首批用户导入：</b>怎么把第一批种子用户带上线、跑起来。</p>
+      </div>
+      <div class="block">
+        <h4>学完之后往哪走</h4>
+        <p><b>官方主推：</b>开发者认证（基础级），这条路径直接衔接，备考约 13 小时。</p>
+        <p><b>走架构方向：</b>开发者认证（专业级），深挖架构、可靠性、观测、成本与延迟。</p>
+        <p><b>专做代码部署：</b>代码伙伴徽章，8 门课约 12 小时加实战评估，本路径已含其中 1 门。</p>
+        <p><b>加餐课：</b>子智能体、人机协作、部署架构与网关、AI 原生研发流程，不计入路径但很硬核。</p>
+        <p style="margin-top:12px;color:var(--ink-3);font-size:12.5px;">这一节的分层结构、四个筛选标准、30 天节奏、四件交付物、认证路线，参考了网友公开整理的课程笔记，已按官方课程页核对补充。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <div class="left"><span class="sec-num">06</span><span class="sec-title serif">薪酬与天花板</span><span class="sec-en">来自 Pragmatic Engineer</span></div>
+    </div>
+    <div class="path-grid">
+      <div class="block">
+        <h4>公开薪酬数据点</h4>
+        <p>Scale.ai 中级 FDE &nbsp;28.6 万美元</p>
+        <p>Windsurf 中级 &nbsp;18.5 万美元</p>
+        <p>Commure 初级 &nbsp;16 万美元</p>
+        <p style="margin-top:14px;"><a href="https://doc.weixin.qq.com/doc/w3_AJ8AkXjRAG8CNSFG9FbkbQvK61yzy_a?scode=AHwAKgetAAYwej9KgfAJ8AkXjRAG8" target="_blank" style="color:var(--gold-lt)">中文全文 →</a> &nbsp;·&nbsp; <a href="https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers" target="_blank" style="color:var(--gold)">英文原文 →</a></p>
+      </div>
+      <div class="block">
+        <h4>作者判断</h4>
+        <p>FDE 薪资大致跟同级工程师持平或略低，极少有公司招 Staff 级。</p>
+        <p>翻译成人话：这岗存在职业天花板风险，别只讲光鲜面。</p>
+        <p style="font-size:12px;color:var(--ink-3);margin-top:12px;">这一屏是我建议一定要放的。只讲机会不讲风险，懂行的人一看就知道你没真干过。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footnote"><span>方法论与课程来自 Anthropic 官方，薪酬来自 Pragmatic Engineer</span><span>成长五级为我起草，待定</span></div>
+</section>
+
+<!-- ══════════ 03 认知 ══════════ -->
+<section class="pane" id="insight">
+  <div class="hero">
+    <div class="eyebrow">follow-builders · 21 位作者 · 42 条筛 6 条</div>
+    <h1 class="serif">本周 AI 圈，<br/><em>FDE 行业认知及企业落地情报</em></h1>
+    <div class="hero-sub">剩下 36 条是个人动态、产品更新、闲聊，全部剔除。筛选不看热度，只看跟企业里真把 AI 用起来有没有关系。<br/><br/>下面每条都是完整中文，页内直接读完。想核对原话，点右下角英文原文。</div>
+    <div class="hero-right">
+      <div class="k">数据日期</div>
+      <div class="num">11.26</div>
+      <div class="cap">follow-builders 每日北京时间 14:30 更新，通常 40 条上下。</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <div class="left"><span class="sec-num">01</span><span class="sec-title serif">本周六条</span><span class="sec-en">页内为中文全文</span></div>
+    </div>
+    <div class="feeds">
+
+      <div class="feed">
+        <div class="head"><span class="i">01</span><h4>组织不改，光提个人效率没用</h4><span class="who">Madhu Guru · 前 Google 产品负责人</span></div>
+        <div class="body">AI 原生的团队，最后会逼着周围整个组织也变成 AI 原生。<br/><br/>拿软件开发来说。写代码的速度因为 AI 快了很多，但真正发出去的产品、实际的业务影响，在大多数公司并没有变。原因在于周边那套系统——实验工具、评测流程、发布流程、GTM（产品上市）——全都过时了。<br/><br/>这就像往一辆家用轿车里塞一台法拉利引擎，然后拉到印度的路上去飙。引擎转速可以拉得很高，但车速被整车系统和路况限制死了。<br/><br/>AI 原生公司是在这套新的构建和交付方式上从零长出来的。它们也能更快地把不合适的流程甩掉。<br/><br/>市场力量会很快逼着所有公司做选择：要么适应，要么被淘汰。<br/><br/>如果你正在为自己的公司解决这个问题：先把产品全生命周期画出来，然后从底层重建——工具、团队结构、GTM，全部。</div>
+        <div class="take">客户买了工具却不见效，八成不是模型不行，是流程没动。做 FDE 的第一件事永远是找流程，不是选模型。这条和 Palantir CTO 那句「企业的基本单元是工作流，不是知识工作者」是同一个判断。</div>
+        <div class="foot"><span>2026-11-26 · 中文全文如上</span><a href="https://x.com/realmadhuguru/status/2125630707640783322" target="_blank">英文原文 →</a></div>
+      </div>
+
+      <div class="feed">
+        <div class="head"><span class="i">02</span><h4>Claude 把 31 个真实数据源灌成一张能用的地图</h4><span class="who">Andrej Karpathy · 前特斯拉 AI 负责人</span></div>
+        <div class="body">我让 Claude 把美国的真实数据填进一张《文明》风格的游戏地图。Opus 5.5 下载并解析了大量公开数据，7 小时、4.5 万行代码之后……它跑通了 :)<br/><br/>- 31 个真实数据源，包括人口普查局、经济分析局、劳工统计局、能源信息署、海洋大气局、地质调查局、国防部、国家公园局、联邦航空局、应急管理署、疾控中心……- 真实的海拔、土地覆盖、GDP、就业、电厂、矿山、港口、机场、军事基地、公园、大学、货运流量、灾害；全部对齐到一张 25 公里的六边形网格上。- 数据被翻译成《文明》的语言。比如金币产出就是 GDP。一个城市的区域就是它真实的产业特长：圣何塞拿到「校园」，底特律是「汽车城」。市民就是真实的劳动力：圣何塞每 4 个劳动者里有 1 个是工程师、程序员或科学家，全国平均是 1/14。奇观按公开规则挑选，比如国家公园按游客数、大学按研发投入，等等。- 19 个视角（收入、学历、信仰、灾害……），524 个都会区的城市视图，9 位顾问加一个「探索者」。探索者能把 3100 多个县里任意一列数据变成表格和散点图，并且和地图联动。- Claude 自己决定跳过几个州和领地，抱歉。- 用 Claude Code 桌面版做的，模型是 Opus 5.5，中等强度，开了 ultracode。<br/><br/>它部署在这里：https://karpathy.ai/usaciv/ ，「?」里也有源码链接。我也不太确定自己本来想做成什么，但翻着玩真的很有意思。也许可以扩展，或者做成一个游戏。不过我每周的 Claude 额度只剩一半了，只能交给别人接手了 :D Claude 还做了个预告片。</div>
+        <div class="take">这是「把一堆脏乱的公开数据变成能用的结构化系统」的实证。客户现场最常见的困境就是数据散在十几个系统里、口径不一致。这条的价值是给客户一个参照：这件事 AI 已经能干了，7 小时、4.5 万行代码，一个人干完。</div>
+        <div class="foot"><span>2026-11-26 · 中文全文如上</span><a href="https://x.com/karpathy/status/2125779541952246039" target="_blank">英文原文 →</a></div>
+      </div>
+
+      <div class="feed">
+        <div class="head"><span class="i">03</span><h4>OpenAI 开始卖私有推理，正面回答数据安全</h4><span class="who">Sam Altman · OpenAI 首席执行官</span></div>
+        <div class="body">我们正在和一小批客户测试 Private Inference（私有推理），这是 OpenAI Private Intelligence 旗下最新的产品。<br/><br/>更强的隐私保护，会让前沿 AI 对更多工作变得有用；而商业隐私对一个健康的生态很重要。有兴趣可以联系 @shekar4x。<br/><br/>（另外，ZDR 加上私有安全处理，可以在不让 OpenAI 员工接触原始内容的前提下，完成自动化的安全审查。）</div>
+        <div class="take">企业客户问的第一个问题永远是「我们的数据会不会被你们看到」。这条给了最新答案，而且是从 OpenAI 自己嘴里说的。做 FDE 谈单时，这类官方口径比任何方案文档都好用。</div>
+        <div class="foot"><span>2026-11-26 · 中文全文如上</span><a href="https://x.com/sama/status/2125638790593274259" target="_blank">英文原文 →</a></div>
+      </div>
+
+      <div class="feed">
+        <div class="head"><span class="i">04</span><h4>别只看 token 单价，稀缺的是人的注意力</h4><span class="who">swyx · Latent Space 主理人</span></div>
+        <div class="body">「按每个任务算成本是个误导性指标；真正稀缺的资源是人的注意力，不是 token 成本。」<br/><br/>要小心那种让你相信可以把每个模型压缩成两个数字的帕累托前沿图；它会掩盖一些非常糟糕的可靠性问题。</div>
+        <div class="take">客户做 ROI 测算时最容易犯的错，就是只算模型调用费，不算人的时间、不算返工、不算质检。这条可以直接放进方法论「定基线」那一步——价值不是省了多少 token，是省了多少人的注意力和返工。</div>
+        <div class="foot"><span>2026-11-26 · 中文全文如上</span><a href="https://x.com/swyx/status/2125627281230205435" target="_blank">英文原文 →</a></div>
+      </div>
+
+      <div class="feed">
+        <div class="head"><span class="i">05</span><h4>大规模系统迁移现在可行了，前提是结果能验证</h4><span class="who">Amjad Masad · Replit 创始人</span></div>
+        <div class="body">大规模软件迁移现在可行了，前提是你能验证结果。<br/><br/>这一点极其重要，因为跑关键基础设施的老系统正在老化。</div>
+        <div class="take">这条对应存量系统改造这类项目。它点出了 FDE 交付里最容易被漏掉的一环——验证。能改不等于敢上线，得先有验证手段。做这类项目，评测集和回归测试要排在写代码之前。</div>
+        <div class="foot"><span>2026-11-26 · 中文全文如上</span><a href="https://x.com/amasad/status/2125664998454366305" target="_blank">英文原文 →</a></div>
+      </div>
+
+    </div>
+    <div class="note">
+      <b>为什么这六条，不是最高赞那几条：</b><br/>
+      今天最高赞是跳槽新闻，2.5 万赞，跟企业落地无关，不进。<br/>
+      第二高是产品公告，9.4 千赞，不进。<br/>
+      第三高才是 Karpathy 那条，9.2 千赞，进了。<br/>
+      这页不按热度排，只按「跟企业里真把 AI 用起来有没有关系」排。
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <div class="left"><span class="sec-num">02</span><span class="sec-title serif">四条得知道的风险</span><span class="sec-en">不只说好话</span></div>
+    </div>
+    <div class="risks">
+      <div class="risk"><div class="n">RISK 01</div><p>这本质是两个人的活：既要写代码，又要面对客户，一个人扛两摊。</p></div>
+      <div class="risk"><div class="n">RISK 02</div><p>2026 年的现实是，大多数公司的 FDE 并不真的把经验回馈到平台，做成了纯粹的项目外包。</p></div>
+      <div class="risk"><div class="n">RISK 03</div><p>跟解决方案工程师的界限正在模糊，很多公司只是换了个头衔。</p></div>
+      <div class="risk"><div class="n">RISK 04</div><p>资深工程师做这个会觉得不够体面，因为要长期待在客户现场处理杂活。</p></div>
+    </div>
+    <div class="note">四条风险出自 <a href="https://newsletter.pragmaticengineer.com/" target="_blank" style="color:var(--gold)">Pragmatic Engineer</a> 那篇 FDE 长文。</div>
+  </div>
+
+  <div class="footnote"><span>来源：follow-builders 2026-11-26 抓取，42 条筛 6 条</span><span>每条均可点开原文核对</span></div>
+</section>
+
+<script>
+// TAB 切换
+var tabs = document.querySelectorAll('.tab');
+var panes = document.querySelectorAll('.pane');
+tabs.forEach(function(t){
+  t.addEventListener('click', function(){
+    tabs.forEach(function(x){ x.classList.remove('on'); });
+    panes.forEach(function(p){ p.classList.remove('on'); });
+    t.classList.add('on');
+    document.getElementById(t.dataset.pane).classList.add('on');
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+});
+
+// 卡片展开
+document.querySelectorAll('.case').forEach(function(c){
+  var btn = c.querySelector('.toggle');
+  btn.addEventListener('click', function(){
+    var open = c.classList.toggle('open');
+    btn.textContent = open ? '收起 ↑' : '展开做法 ↓';
+  });
+});
+</script>
+</body>
+</html>
